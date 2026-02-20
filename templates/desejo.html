@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Desejos{% endblock %}
+
+{% block content %}
+
+<h2>Novo Must</h2>
+
+<form method="POST">
+    <input
+        type="text"
+        name="titulo-desejo"
+        placeholder="Título"
+        value="{{ desejo_selecionado.titulo if desejo_selecionado else '' }}"
+        required
+    >
+    <input
+        type="date"
+        name="data-conclusao"
+        value="{{ desejo_selecionado.data if desejo_selecionado else '' }}"
+    >
+    <input
+    type="text"
+    name="imagem"
+    placeholder="Link da imagem"
+    value="{{ desejo_selecionado.imagem if desejo_selecionado else '' }}"
+>
+    >
+    
+    <button type="submit">Salvar</button>
+</form>
+
+<hr>
+
+<ul class="lista">
+    {% for id, titulo, data, imagem in desejos %}
+        <li class="item">
+    <img
+        src="{{ imagem }}"
+        alt="Imagem do desejo"
+        width="80"
+        style="border-radius: 6px;"
+    >
+
+    <span class="texto">
+        {{ titulo }} - {{ data }}
+    </span>
+
+    <span class="acoes">
+        <a href="{{ url_for('update', idDesejo=id) }}">📝</a>
+        <a href="{{ url_for('delete', idDesejo=id) }}">🗑️</a>
+    </span>
+</li>
+    {% else %}
+        <li>Nenhum desejo cadastrado</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
