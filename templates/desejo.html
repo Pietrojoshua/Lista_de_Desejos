@@ -6,7 +6,11 @@
 
 <h2>Novo Must</h2>
 
-<form method="POST">
+<form method="POST" action="{{ url_for('desejos') }}">
+    {% if desejo_selecionado %}
+        <input type="hidden" name="id-desejo" value="{{ desejo_selecionado.id }}">
+    {% endif %}
+
     <input
         type="text"
         name="titulo-desejo"
@@ -20,11 +24,10 @@
         value="{{ desejo_selecionado.data if desejo_selecionado else '' }}"
     >
     <input
-    type="text"
-    name="imagem"
-    placeholder="Link da imagem"
-    value="{{ desejo_selecionado.imagem if desejo_selecionado else '' }}"
->
+        type="text"
+        name="imagem"
+        placeholder="Link da imagem"
+        value="{{ desejo_selecionado.imagem if desejo_selecionado else '' }}"
     >
     
     <button type="submit">Salvar</button>
@@ -35,22 +38,19 @@
 <ul class="lista">
     {% for id, titulo, data, imagem in desejos %}
         <li class="item">
-    <img
-        src="{{ imagem }}"
-        alt="Imagem do desejo"
-        width="80"
-        style="border-radius: 6px;"
-    >
+            {% if imagem %}
+                <img src="{{ imagem if imagem else 'https://via.placeholder.com/80' }}" width="145">
+            {% endif %}
 
-    <span class="texto">
-        {{ titulo }} - {{ data }}
-    </span>
+            <span class="texto">
+                {{ titulo }}{% if data %} - {{ data }}{% endif %}
+            </span>
 
-    <span class="acoes">
-        <a href="{{ url_for('update', idDesejo=id) }}">📝</a>
-        <a href="{{ url_for('delete', idDesejo=id) }}">🗑️</a>
-    </span>
-</li>
+            <span class="acoes">
+                <a href="{{ url_for('update', idDesejo=id) }}">Edite</a>
+                <a href="{{ url_for('delete', idDesejo=id) }}">Apague</a>
+            </span>
+        </li>
     {% else %}
         <li>Nenhum desejo cadastrado</li>
     {% endfor %}

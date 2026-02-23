@@ -29,7 +29,8 @@ button {
 }
 
 button:hover {
-    background-color: #3399ff;
+    background-color: #3c556d;
+    color: white;
 }
 
 .item {
@@ -41,9 +42,9 @@ button:hover {
 
 .texto{
 font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif ;
-color: #4f0741;
-font-size: medium;
+color: #f0ecef;
+font-size: large;
 }
 .texto:hover{
-    color: #3399ff;
+    color: #6e0e46;
 }

@@ -1,9 +1,8 @@
 import sqlite3
-
 DB_PATH = './data/desejos.sqlite3'
 
 class Desejo:
-    def __init__(self, titulo=None, data=None,imagem = None, id=None):
+    def __init__(self, titulo=None, data=None, imagem=None, id=None):
         self.id = id
         self.titulo = titulo
         self.data = data
@@ -13,7 +12,7 @@ class Desejo:
         conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         cursor.execute(
-            "INSERT INTO desejos (titulo_desejo, data_conclusao) VALUES (?, ?, ?)",
+            "INSERT INTO desejos (titulo_desejo, data_conclusao, imagem) VALUES (?, ?, ?)",
             (self.titulo, self.data, self.imagem)
         )
         conn.commit()
@@ -29,16 +28,19 @@ class Desejo:
         return resultados
 
     @classmethod
-    def id(cls, id):
+    def obter_por_id(cls, id):
         conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         cursor.execute(
             "SELECT titulo_desejo, data_conclusao, imagem FROM desejos WHERE id = ?",
             (id,)
         )
-        titulo, data = cursor.fetchone()
+        resultado = cursor.fetchone()
         conn.close()
-        return cls(titulo, data, id)
+        if resultado:
+            titulo, data, imagem = resultado
+            return cls(titulo, data, imagem, id)
+        return None
 
     def excluir(self):
         conn = sqlite3.connect(DB_PATH)
@@ -51,8 +53,8 @@ class Desejo:
         conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         cursor.execute(
-            "UPDATE desejos SET titulo_desejo = ?, data_conclusao = ?, imagem = ?, WHERE id = ?",
-            (self.titulo, self.data, self.id)
+            "UPDATE desejos SET titulo_desejo = ?, data_conclusao = ?, imagem = ? WHERE id = ?",
+            (self.titulo, self.data, self.imagem, self.id)
         )
         conn.commit()
         conn.close()
